@@ -32,7 +32,7 @@ memory (see [How it works](#how-it-works)).
 ## Install
 
 1. Install and activate **WooCommerce** and **CartFlows** from *Plugins → Add New*.
-2. Download this add-on: on GitHub click **Code → Download ZIP**.
+2. Download this add-on: open https://github.com/jobayerbd/funnel-extras-for-cartflows, click **Code → Download ZIP**.
 3. *Plugins → Add New → Upload Plugin*, choose the ZIP, **Install Now**, then **Activate**.
    - If WordPress names the folder `funnel-extras-for-cartflows-main`, that is fine.
 4. Open **CartFlows → Funnels** once. The add-on builds its patched admin screens on that first visit.

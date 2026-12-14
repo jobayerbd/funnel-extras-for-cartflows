@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Funnel Extras for CartFlows
- * Plugin URI:        https://github.com/jobayer-rahman/funnel-extras-for-cartflows
+ * Plugin URI:        https://github.com/jobayerbd/funnel-extras-for-cartflows
  * Description:       Adds order bumps, upsell/downsell offers, checkout product options (with quantity +/-), custom checkout fields and funnel analytics on top of the free CartFlows plugin, without replacing it. CartFlows keeps updating normally.
  * Version:           1.0.0
  * Requires at least: 6.0
