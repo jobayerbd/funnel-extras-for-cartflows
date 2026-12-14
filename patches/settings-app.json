@@ -1,0 +1,99 @@
+{
+ "symbols": {
+  "el": "\\(0,([\\w$]+)\\.createElement\\)\\(\"div\",\\{className:\"p-6 rounded-xl bg-background-primary overflow-hidden shadow-sm flex flex-col gap-3 justify-center h-full\"\\}",
+  "i18n": "\\(0,([\\w$]+)\\.__\\)\\(\"All Funnels\",\"cartflows\"\\)",
+  "useAnalytics": "const\\[\\{analyticsData:[\\w$]+\\}\\]=([\\w$]+)\\(\\)",
+  "LineChart": "\\(0,[\\w$]+\\.createElement\\)\\(([\\w$]+),\\{data:[\\w$]+,dataKeys:\\[\"revenue\"\\]",
+  "stroke": "colors:\\[\\{stroke:([\\w$]+)\\}\\]",
+  "fmtNumber": "dataKeys:\\[\"orders\"\\],[^()]*?yAxisTickFormatter:([\\w$]+)",
+  "fmtMoney": "dataKeys:\\[\"revenue\"\\],[^()]*?yAxisTickFormatter:([\\w$]+)",
+  "Header": "\\(0,[\\w$]+\\.createElement\\)\\(([\\w$]+),[\\w$]+\\),\\(0,[\\w$]+\\.createElement\\)\\(\"div\",\\{className:\"p-2 flex flex-col gap-2 bg-background-secondary rounded-lg\"\\}",
+  "StatCard": "\\(([\\w$]+),\\{key:[\\w$]+\\.graphType,item:",
+  "Title": "\\(([\\w$]+),\\{tag:\"h3\",size:\"md\",title:\\(0,[\\w$]+\\.__\\)\\(\"Welcome to CartFlows!\"",
+  "FunnelTable": "([\\w$]+)=\\(\\{dummy_data_type:",
+  "ProductTable": "([\\w$]+)=\\(\\)=>\\{const [\\w$]+=\"undefined\"!=typeof cartflows_admin&&cartflows_admin\\?\\.woo_currency\\|\\|\"\\$\",[\\w$]+=\\[\\{id:1,",
+  "OptinTable": "([\\w$]+)=\\(\\)=>\\(0,[\\w$]+\\.createElement\\)\\([\\w$]+,\\{[^{}]*\\},\\(0,[\\w$]+\\.createElement\\)\\([\\w$]+\\.Head,[\\s\\S]{0,1200}?\"Newsletter Signup Flow\""
+ },
+ "patches": [
+  {
+   "id": "settings-02",
+   "find": "chartWidth:\"100%\",chartHeight:305\\}\\)\\)\\},([\\w$]+)=\\(\\{title:([\\w$]+)=\"\",description:([\\w$]+)=\\(0,",
+   "replace": "chartWidth:\"100%\",chartHeight:305}))},fiViewsG=function(${2}){const[{analyticsData:${3}}]={{useAnalytics}}(),fi_n=${3}?.flow_stats?.visits_by_date||[],fi_r=${2}.dateRange.map(${2}=>{const ${3}=new Date(${2}).toLocaleDateString(\"en-US\",{month:\"short\",day:\"numeric\"}),fi_r=fi_n.find(${3}=>${3}.VisitDate===${2});return{date:${3},visits:fi_r?Number(fi_r.VisitCount):0}});return(0,{{el}}.createElement)(\"div\",null,(0,{{el}}.createElement)({{LineChart}},{data:fi_r,dataKeys:[\"visits\"],xAxisDataKey:\"date\",yAxisDataKey:\"visits\",colors:[{stroke:{{stroke}}}],showXAxis:!0,showYAxis:!0,yAxisTickFormatter:{{fmtNumber}},chartWidth:\"100%\",chartHeight:305}))},fiOffersG=function(${2}){const[{analyticsData:${3}}]={{useAnalytics}}(),fi_n=${3}?.flow_stats?.offers_revenue_by_date||[],fi_r=${2}.dateRange.map(${2}=>{const ${3}=new Date(${2}).toLocaleDateString(\"en-US\",{month:\"short\",day:\"numeric\"}),fi_r=fi_n.find(${3}=>${3}.OrderDate===${2});return{date:${3},offer_revenue:fi_r?Number(fi_r.Revenue):0}});return(0,{{el}}.createElement)(\"div\",null,(0,{{el}}.createElement)({{LineChart}},{data:fi_r,dataKeys:[\"offer_revenue\"],xAxisDataKey:\"date\",yAxisDataKey:\"offer_revenue\",colors:[{stroke:{{stroke}}}],showXAxis:!0,showYAxis:!0,yAxisTickFormatter:{{fmtMoney}},chartWidth:\"100%\",chartHeight:305}))},${1}=({title:${2}=\"\",description:${3}=(0,"
+  },
+  {
+   "id": "settings-03",
+   "find": "total_views:\\{component:([\\w$]+),locked:!0\\},offer_revenue:\\{component:\\1,locked:!0\\}\\}\\),",
+   "replace": "total_views:{component:fiViewsG},offer_revenue:{component:fiOffersG}}),"
+  },
+  {
+   "id": "settings-04",
+   "find": "([\\w$]+)=\\(\\{dummy_data_type:([\\w$]+)=\"funnel\"\\}\\)=>\\{const ([\\w$]+)=\"undefined\"!=typeof cartflows_admin&&cartflows_admin\\?\\.woo_currency\\|\\|\"\\$\",",
+   "replace": "${1}=({dummy_data_type:${2}=\"funnel\",rows:fi_R})=>{const ${3}=\"undefined\"!=typeof cartflows_admin&&cartflows_admin?.woo_currency||\"\\$\","
+  },
+  {
+   "id": "settings-05",
+   "find": "revenue:`\\$\\{t\\}8,700\\.00`\\}\\];return\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),",
+   "replace": "revenue:`\\${t}8,700.00`}];return fi_R&&0===fi_R.length?(0,${1}.createElement)(\"div\",{className:\"text-center text-sm text-text-secondary py-8\"},(0,{{i18n}}.__)(\"No funnel visits or orders in this period yet.\",\"cartflows\")):(0,${1}.createElement)(${2},"
+  },
+  {
+   "id": "settings-06",
+   "find": "null,\\(0,([\\w$]+)\\.__\\)\\(\"Revenue\",\"cartflows\"\\)\\)\\),\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+)\\.Body,null,([\\w$]+)\\.map\\(([\\w$]+)=>\\(0,\\2\\.createElement\\)\\(\\3\\.Row,\\{key:\\5\\.id\\},\\(0,\\2\\.createElement\\)\\(\\3\\.Cell,",
+   "replace": "null,(0,${1}.__)(\"Revenue\",\"cartflows\"))),(0,${2}.createElement)(${3}.Body,null,(fi_R||${4}).map(${5}=>(0,${2}.createElement)(${3}.Row,{key:${5}.id},(0,${2}.createElement)(${3}.Cell,"
+  },
+  {
+   "id": "settings-07",
+   "find": "([\\w$]+)\\.conversion_rate\\+\"%\"\\),\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+)\\.Cell,\\{className:\"whitespace\\-nowrap\"\\},([\\w$]+)\\(\\1\\.revenue\\)\\)\\)\\)\\)\\)\\},([\\w$]+)=\\(\\)=>\\{const ([\\w$]+)=\"undefined\"!=typeof cartflows_admin&&cartflows_admin\\?\\.woo_currency\\|\\|\"\\$\",\\1=\\[\\{id:1,",
+   "replace": "\"-\"===${1}.conversion_rate?\"-\":${1}.conversion_rate+\"%\"),(0,${2}.createElement)(${3}.Cell,{className:\"whitespace-nowrap\"},${4}(${1}.revenue))))))},${5}=({rows:fi_fiR}={})=>{const ${6}=\"undefined\"!=typeof cartflows_admin&&cartflows_admin?.woo_currency||\"\\$\",${1}=fi_fiR||[{id:1,"
+  },
+  {
+   "id": "settings-08",
+   "find": "([\\w$]+)\\(([\\w$]+)\\.revenue\\)\\)\\);var ([\\w$]+)\\}\\)\\)\\)\\},([\\w$]+)=\\(\\)=>\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),",
+   "replace": "${1}(${2}.revenue)));var ${3}})))},${4}=({rows:fi_fiR}={})=>(0,${5}.createElement)(${6},"
+  },
+  {
+   "id": "settings-09",
+   "find": "\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+)\\.Body,null,\\[\\{id:1,flow_title:\"Newsletter Signup Flow\",",
+   "replace": "(0,${1}.createElement)(${2}.Body,null,(fi_fiR||[{id:1,flow_title:\"Newsletter Signup Flow\","
+  },
+  {
+   "id": "settings-10",
+   "find": "conversion_rate:\"61\\.4\"\\}\\]\\.map\\(([\\w$]+)=>\\(0,",
+   "replace": "conversion_rate:\"61.4\"}]).map(${1}=>(0,"
+  },
+  {
+   "id": "settings-11",
+   "find": "([\\w$]+)\\?([\\w$]+)\\?\\(0,([\\w$]+)\\.createElement\\)\\(\\2,\\{topPerformingFunnels:([\\w$]+)\\}\\):\\(0,",
+   "replace": "${1}?!0?(0,${3}.createElement)(${2}||{{FunnelTable}},{topPerformingFunnels:${4},rows:${4}||[]}):(0,"
+  },
+  {
+   "id": "settings-12",
+   "find": "!wcfCartflowsPro\\(\\)&&([\\w$]+)>=3\\)return null;",
+   "replace": "!1)return null;"
+  },
+  {
+   "id": "settings-13",
+   "find": "disabled:!wcfCartflowsPro\\(\\)&&([\\w$]+)>=3,className:\"hover:bg\\-primary\\-25 hover:text\\-primary\\-600 aria\\-disabled:text\\-text\\-on\\-button\\-disabled aria\\-disabled:hover:text\\-text\\-on\\-button\\-disabled aria\\-disabled:hover:bg\\-transparent\"\\},\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),\\{className:\"size\\-4\"\\}\\),wcfCartflowsPro\\(\\)\\|\\|\\1<3\\?\\(0,",
+   "replace": "disabled:!1,className:\"hover:bg-primary-25 hover:text-primary-600 aria-disabled:text-text-on-button-disabled aria-disabled:hover:text-text-on-button-disabled aria-disabled:hover:bg-transparent\"},(0,${2}.createElement)(${3},{className:\"size-4\"}),!0?(0,"
+  },
+  {
+   "id": "settings-14",
+   "find": "\"version_control\"===([\\w$]+)\\.tab&&\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),null\\),",
+   "replace": ""
+  },
+  {
+   "id": "settings-15",
+   "find": "([\\w$]+)\\.__\\)\\(\"Version Control\",\"cartflows\"\\),slug:\"version_control\",icon:\\(\\{className:([\\w$]+)\\}\\)=>\\(0,([\\w$]+)\\.createElement\\)\\(\"svg\",\\{xmlns:\"http:\\/\\/www\\.w3\\.org\\/2000\\/svg\",fill:\"none\",viewBox:\"0 0 24 24\",strokeWidth:1\\.5,stroke:\"currentColor\",className:\\2\\},\\(0,\\3\\.createElement\\)\\(\"circle\",\\{cx:\"18\",cy:\"18\",r:\"3\"\\}\\),\\(0,\\3\\.createElement\\)\\(\"circle\",\\{cx:\"6\",cy:\"6\",r:\"3\"\\}\\),\\(0,\\3\\.createElement\\)\\(\"path\",\\{strokeLinecap:\"round\",strokeLinejoin:\"round\",d:\"M13 6h3a2 2 0 0 1 2 2v7\"\\}\\),\\(0,\\3\\.createElement\\)\\(\"path\",\\{strokeLinecap:\"round\",strokeLinejoin:\"round\",d:\"M11 18H8a2 2 0 0 1\\-2\\-2V9\"\\}\\)\\)\\},\\{name:\\(0,",
+   "replace": ""
+  },
+  {
+   "id": "settings-16",
+   "find": "([\\w$]+)=\\[\"flows\",\"optin\",\"conversion\"\\],",
+   "replace": "fiAnalyticsPage=function({page:fiPage=\"flows\"}){const fiTitles={flows:(0,{{i18n}}.__)(\"Funnel Analytics\",\"cartflows\"),conversion:(0,{{i18n}}.__)(\"Conversions Analytics\",\"cartflows\"),optin:(0,{{i18n}}.__)(\"Opt-in Analytics\",\"cartflows\")},fiYmd=fi_d=>{const fi_x=fi_d instanceof Date?fi_d:new Date(fi_d);return fi_x.getFullYear()+\"-\"+String(fi_x.getMonth()+1).padStart(2,\"0\")+\"-\"+String(fi_x.getDate()).padStart(2,\"0\")},fiAll={value:\"\",label:(0,{{i18n}}.__)(\"All Funnels\",\"cartflows\")},[fiFlow,fiSetFlow]=(0,{{el}}.useState)(fiAll),[fiDates,fiSetDates]=(0,{{el}}.useState)(()=>{const fi_e=new Date,fi_t=new Date;return fi_t.setDate(fi_e.getDate()-7),{startDate:fi_t,endDate:fi_e}}),[fiCompare,fiSetCompare]=(0,{{el}}.useState)(\"previous-period\"),[fiActive,fiSetActive]=(0,{{el}}.useState)(\"\"),[fiData,fiSetData]=(0,{{el}}.useState)(null),[fiLoading,fiSetLoading]=(0,{{el}}.useState)(!0),[fiError,fiSetError]=(0,{{el}}.useState)(\"\"),fiFrom=fiYmd(fiDates.startDate),fiTo=fiYmd(fiDates.endDate);(0,{{el}}.useEffect)(()=>{let fiAlive=!0;fiSetLoading(!0);const fiBody=new window.FormData;fiBody.append(\"action\",\"cartflows_funnel_analytics_page\"),fiBody.append(\"security\",cartflows_admin.funnel_insights_nonce||\"\"),fiBody.append(\"page\",fiPage),fiBody.append(\"flow_id\",fiFlow.value||0),fiBody.append(\"date_from\",fiFrom),fiBody.append(\"date_to\",fiTo),fiBody.append(\"compare\",fiCompare),window.fetch(cartflows_admin.ajax_url,{method:\"POST\",credentials:\"same-origin\",body:fiBody}).then(fi_x=>fi_x.json()).then(fi_x=>{fiAlive&&(fi_x&&fi_x.success?(fiSetData(fi_x.data),fiSetError(\"\")):fiSetError(fi_x?.data?.message||(0,{{i18n}}.__)(\"Could not load analytics.\",\"cartflows\")))}).catch(()=>{fiAlive&&fiSetError((0,{{i18n}}.__)(\"Could not load analytics.\",\"cartflows\"))}).finally(()=>{fiAlive&&fiSetLoading(!1)});return()=>{fiAlive=!1}},[fiPage,fiFlow.value,fiFrom,fiTo,fiCompare]);const fiCards=fiData?.cards||[],fiCard=fiCards.find(fi_e=>fi_e.graphType===fiActive)||fiCards[0],fiSeries=fiCard&&fiData?.series?.[fiCard.graphType]||[],fiFlows=[fiAll].concat(fiData?.flows||[]),fiTables=fiData?.tables||{},fiFunnelRows=fiTables.funnels||[],fiProductRows=fiTables.products||[],fiOptinRows=fiTables.optins||[];return(0,{{el}}.createElement)(\"section\",{className:\"transition-opacity \"+(fiLoading?\"opacity-60\":\"\")},(0,{{el}}.createElement)(\"div\",{className:\"p-6 rounded-xl bg-background-primary overflow-hidden shadow-sm flex flex-col gap-3 justify-center h-full\"},(0,{{el}}.createElement)({{Header}},{title:fiTitles[fiPage]||fiTitles.flows,selectedFlow:fiFlow,onFlowChange:fi_e=>fiSetFlow(fi_e&&fi_e.value?fi_e:fiAll),flowOptions:fiFlows,flowsLoading:!fiData&&fiLoading,dateValue:fiDates,onDateChange:fi_e=>fiSetDates({startDate:new Date(fi_e.startDate),endDate:new Date(fi_e.endDate)}),comparisonPeriod:fiCompare,onComparisonPeriodChange:fi_e=>fiSetCompare(fi_e),comparisonPeriodOptions:[{value:\"previous-period\",label:(0,{{i18n}}.__)(\"vs. Previous Period\",\"cartflows\")},{value:\"previous-year\",label:(0,{{i18n}}.__)(\"vs. Previous Year\",\"cartflows\")}]}),fiError&&(0,{{el}}.createElement)(\"div\",{className:\"text-sm text-text-error\"},fiError),(0,{{el}}.createElement)(\"div\",{className:\"p-2 flex flex-col gap-2 bg-background-secondary rounded-lg\"},(0,{{el}}.createElement)(\"div\",{className:\"wcf-analytics--stats-tabs-container\"},(0,{{el}}.createElement)(\"div\",{className:\"wcf-analytics--stats-tabs m-0\"},(0,{{el}}.createElement)(\"div\",{className:\"gap-2 grid sm:grid-cols-4 grid-cols-2 w-full box-border\"},fiCards.map(fi_e=>(0,{{el}}.createElement)({{StatCard}},{key:fi_e.graphType,item:fi_e,isActive:fiCard&&fi_e.graphType===fiCard.graphType,onClick:()=>fiSetActive(fi_e.graphType),trend:fi_e.trend,showProBadge:!1}))))),(0,{{el}}.createElement)(\"div\",{className:\"bg-background-primary rounded-lg shadow-sm\"},(0,{{el}}.createElement)(\"div\",{className:\"wcf-analytics--tab-content\"},(0,{{el}}.createElement)({{LineChart}},{data:fiSeries,dataKeys:[\"value\"],xAxisDataKey:\"date\",yAxisDataKey:\"value\",colors:[{stroke:{{stroke}}}],showXAxis:!0,showYAxis:!0,yAxisTickFormatter:fiCard&&null!==fiCard.stat_raw?{{fmtMoney}}:{{fmtNumber}},chartWidth:\"100%\",chartHeight:305}))))),\"flows\"===fiPage&&(0,{{el}}.createElement)(\"div\",{className:\"mt-8 bg-background-primary rounded-lg shadow-sm p-6\"},(0,{{el}}.createElement)({{Title}},{size:\"sm\",tag:\"h2\",title:fiFlow.value?(0,{{i18n}}.__)(\"Funnel Steps\",\"cartflows\"):(0,{{i18n}}.__)(\"All Funnels\",\"cartflows\"),className:\"[&_h2]:text-text-primary mb-4\"}),(0,{{el}}.createElement)(\"div\",{className:\"overflow-x-auto\"},(0,{{el}}.createElement)({{FunnelTable}},{rows:fiFunnelRows,dummy_data_type:fiFlow.value?\"step\":\"funnel\"}))),\"conversion\"===fiPage&&(0,{{el}}.createElement)({{el}}.Fragment,null,(0,{{el}}.createElement)(\"div\",{className:\"mt-8 bg-background-primary rounded-lg shadow-sm p-6\"},(0,{{el}}.createElement)({{Title}},{size:\"sm\",tag:\"h2\",title:fiFlow.value?fiFlow.label:(0,{{i18n}}.__)(\"All Funnels\",\"cartflows\"),className:\"[&_h2]:text-text-primary mb-4\"}),(0,{{el}}.createElement)(\"div\",{className:\"overflow-x-auto\"},(0,{{el}}.createElement)({{FunnelTable}},{rows:fiFunnelRows,dummy_data_type:fiFlow.value?\"step\":\"funnel\"}))),(0,{{el}}.createElement)(\"div\",{className:\"mt-8 bg-background-primary rounded-lg shadow-sm p-6\"},(0,{{el}}.createElement)({{Title}},{size:\"sm\",tag:\"h2\",title:(0,{{i18n}}.__)(\"Product Details\",\"cartflows\"),className:\"[&_h2]:text-text-primary mb-4\"}),(0,{{el}}.createElement)(\"div\",{className:\"overflow-x-auto\"},fiProductRows.length?(0,{{el}}.createElement)({{ProductTable}},{rows:fiProductRows}):(0,{{el}}.createElement)(\"div\",{className:\"text-center text-sm text-text-secondary py-8\"},fiData?(0,{{i18n}}.__)(\"No data in this period yet.\",\"cartflows\"):\"\")))),\"optin\"===fiPage&&(0,{{el}}.createElement)(\"div\",{className:\"mt-8 bg-background-primary rounded-lg shadow-sm p-6\"},(0,{{el}}.createElement)({{Title}},{size:\"sm\",tag:\"h2\",title:(0,{{i18n}}.__)(\"Overview\",\"cartflows\"),className:\"[&_h2]:text-text-primary mb-4\"}),(0,{{el}}.createElement)(\"div\",{className:\"overflow-x-auto\"},fiOptinRows.length?(0,{{el}}.createElement)({{OptinTable}},{rows:fiOptinRows}):(0,{{el}}.createElement)(\"div\",{className:\"text-center text-sm text-text-secondary py-8\"},fiData?(0,{{i18n}}.__)(\"No data in this period yet.\",\"cartflows\"):\"\"))))},${1}=[\"flows\",\"optin\",\"conversion\"],"
+  },
+  {
+   "id": "settings-17",
+   "find": "([\\w$]+)\\.createElement\\)\\(([\\w$]+),\\{page:([\\w$]+)\\}\\)\\)\\},",
+   "replace": "${1}.createElement)(fiAnalyticsPage,{page:${3},key:${3}}))},"
+  }
+ ]
+}

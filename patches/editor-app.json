@@ -1,0 +1,124 @@
+{
+ "symbols": {
+  "XF": "\\(0,[\\w$]+\\.createElement\\)\\(([\\w$]+),\\{onBack:[\\w$]+,showDateFilter:!1\\}\\)",
+  "y_": "\\(([\\w$]+),\\{settings:[\\w$]+\\.settings\\.product\\}\\)",
+  "el": "\\(0,([\\w$]+)\\.createElement\\)\\(\"div\",\\{className:\"wcf-checkout-products\"\\}"
+ },
+ "patches": [
+  {
+   "id": "editor-02",
+   "find": "\\(\"upsell\"!==([\\w$]+)&&\"downsell\"!==\\1\\|\\|wcfCartflowsTypePlusPro\\(\\)\\)&&([\\w$]+)\\?\\(0,",
+   "replace": "${2}?(0,"
+  },
+  {
+   "id": "editor-03",
+   "find": "return!wcfCartflowsTypePlusPro\\(\\)\\|\\|\"upsell\"!==([\\w$]+)&&\"downsell\"!==\\1\\?wcfCartflowsTypePlusPro\\(\\)\\|\\|\"upsell\"!==\\1&&\"downsell\"!==\\1\\|\\|\\(([\\w$]+)=\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),null\\)\\):\\2=([\\w$]+)&&([\\w$]+)\\?\\(0,",
+   "replace": "return\"upsell\"!==${1}&&\"downsell\"!==${1}?0:${2}=${5}&&${6}?(0,"
+  },
+  {
+   "id": "editor-04",
+   "find": "if\\(([\\w$]+)\\|\\|!([\\w$]+)\\)\\{const ([\\w$]+)=\"function\"==typeof wcfCartflowsPro&&wcfCartflowsPro\\(\\)&&\"Activated\"!==([\\w$]+);",
+   "replace": "if(!${2}){const ${3}=\"function\"==typeof wcfCartflowsPro&&wcfCartflowsPro()&&\"Activated\"!==${4};"
+  },
+  {
+   "id": "editor-05",
+   "find": "wcfCartflowsTypePlusPro\\(\\)\\|\\|\"upsell\"!==([\\w$]+)&&\"downsell\"!==\\1\\|\\|\\(([\\w$]+)\\+=\" invalid\\-step pro\\-inactive pointer\\-events\\-none touch\\-none !bg\\-background\\-secondary !text\\-text\\-disabled !border\\-0\"\\),",
+   "replace": ""
+  },
+  {
+   "id": "editor-06",
+   "find": "return wcfCartflowsPro\\(\\)&&\"yes\"===([\\w$]+)\\?\"force\\-all\"===([\\w$]+)\\?\\(0,",
+   "replace": "return \"yes\"===${1}?\"force-all\"===${2}?(0,"
+  },
+  {
+   "id": "editor-07",
+   "find": "const ([\\w$]+)=wcfCartflowsPro\\(\\)\\?function\\(\\)\\{const ([\\w$]+)=\\{\\};",
+   "replace": "const ${1}=!0?function(){const ${2}={};"
+  },
+  {
+   "id": "editor-08",
+   "find": "wcfCartflowsPro\\(\\)\\)\\{const ([\\w$]+)=([\\w$]+)\\[\"wcf\\-product\\-options\\-data\"\\];",
+   "replace": "!0){const ${1}=${2}[\"wcf-product-options-data\"]||{};"
+  },
+  {
+   "id": "editor-09",
+   "find": "if\\(([\\w$]+)\\|\\|!([\\w$]+)\\)\\{const ([\\w$]+)=wcfCartflowsPro\\(\\)&&\"Activated\"!==([\\w$]+);",
+   "replace": "if(!${2}){const ${3}=wcfCartflowsPro()&&\"Activated\"!==${4};"
+  },
+  {
+   "id": "editor-10",
+   "find": "\"text\"===([\\w$]+)\\|\\|\"textarea\"===\\1\\?([\\w$]+)\\(!0\\):\"select\"===\\1\\?([\\w$]+)\\(!0\\):\"checkbox\"===\\1\\?([\\w$]+)\\(!0\\):\"radio\"===\\1\\?([\\w$]+)\\(!0\\):\"file\"===\\1&&([\\w$]+)\\(!0\\),",
+   "replace": "\"text\"===${1}||\"textarea\"===${1}?${2}(!0):\"select\"===${1}||\"multicheckbox\"===${1}?${3}(!0):\"checkbox\"===${1}?${4}(!0):\"radio\"===${1}?${5}(!0):\"file\"===${1}&&${6}(!0),"
+  },
+  {
+   "id": "editor-11",
+   "find": "\"cartflows\"\\)\\},\\{value:\"select\",label:\\(0,([\\w$]+)\\.__\\)\\(\"Select\",\"cartflows\"\\)\\},\\{value:\"hidden\",label:\\(0,",
+   "replace": "\"cartflows\")},{value:\"select\",label:(0,${1}.__)(\"Dropdown\",\"cartflows\")},{value:\"multicheckbox\",label:(0,${1}.__)(\"Multiple Checkbox\",\"cartflows\")},{value:\"hidden\",label:(0,"
+  },
+  {
+   "id": "editor-12",
+   "find": "const ([\\w$]+)=([\\w$]+)\\[\"wcf\\-checkout\\-products\"\\];return\\(0,([\\w$]+)\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-checkout\\-products\"\\},\\(0,\\3\\.createElement\\)\\(([\\w$]+),\\{title:([\\w$]+)\\.settings\\.product\\.title,defaultOpen:!0\\},\\(0,\\3\\.createElement\\)\\(([\\w$]+),\\{settings:\\5\\.settings\\.product\\}\\)\\),\"checkout\"===([\\w$]+)\\.type&&\\(!wcfCartflowsPro\\(\\)\\|\\|\"Activated\"!==([\\w$]+)\\)&&\\(0,\\3\\.createElement\\)\\(([\\w$]+),null\\),",
+   "replace": "const ${1}=${2}[\"wcf-checkout-products\"];return(0,${3}.createElement)(\"div\",{className:\"wcf-checkout-products\"},(0,${3}.createElement)(${4},{title:${5}.settings.product.title,defaultOpen:!0},(0,${3}.createElement)(${6},{settings:${5}.settings.product})),\"checkout\"===${7}.type&&(!wcfCartflowsPro()||\"Activated\"!==${8})&&${1}&&(0,${3}.createElement)(${4},{title:${5}.settings[\"product-options\"].title},(0,${3}.createElement)(${6},{settings:${5}.settings[\"product-options\"]})),"
+  },
+  {
+   "id": "editor-13",
+   "find": "const\\[\\{step_id:([\\w$]+),flow_id:([\\w$]+),options:([\\w$]+),page_settings:([\\w$]+)\\},([\\w$]+)\\]=([\\w$]+)\\(\\),([\\w$]+)=([\\w$]+)\\(\\),([\\w$]+)=\\(0,([\\w$]+)\\.applyFilters\\)\\(\"cartflows\\.stepSettings\\.productOptions\",null\\);return \\7\\|\\|!\\9\\?\\(0,",
+   "replace": "const[{step_id:${1},flow_id:${2},options:${3},page_settings:${4}},${5}]=${6}(),${7}=${8}(),${9}=(0,${10}.applyFilters)(\"cartflows.stepSettings.productOptions\",null);return!${9}?(0,{{el}}.createElement)({{y_}},{settings:${4}.settings[\"product-options\"]}):${7}?(0,"
+  },
+  {
+   "id": "editor-14",
+   "find": "([\\w$]+)=\"product\\-options\"===([\\w$]+)&&([\\w$]+),([\\w$]+)=\"checkout\\-link\"===\\2&&\\3,([\\w$]+)=\"checkout\\-expiry\"===\\2&&\\3,([\\w$]+)=\"dynamic\\-offers\"===([\\w$]+)&&\\3,([\\w$]+)=\"order_bumps\"===\\7&&([\\w$]+),",
+   "replace": "${1}=!1,${4}=\"checkout-link\"===${2}&&${3},${5}=\"checkout-expiry\"===${2}&&${3},${6}=\"dynamic-offers\"===${7}&&${3},${8}=!1,"
+  },
+  {
+   "id": "editor-15",
+   "find": "([\\w$]+)\\)=>\\{if\\(!wcfCartflowsTypePlusPro\\(\\)&&this\\.offerSteps\\.includes\\(([\\w$]+)\\.type\\)\\)return;const ([\\w$]+)=this\\.getStepPosition\\(\\2\\.id,",
+   "replace": "${1})=>{const ${3}=this.getStepPosition(${2}.id,"
+  },
+  {
+   "id": "editor-16",
+   "find": "([\\w$]+)\\)=>\\{if\\(!wcfCartflowsTypePlusPro\\(\\)&&this\\.offerSteps\\.includes\\(([\\w$]+)\\.type\\)\\)return;if\\(([\\w$]+)\\.has\\(\\2\\.id\\)\\)\\{if\\(this\\.offerSteps\\.includes\\(\\2\\.type\\)\\)if\\(this\\.hasABTestVariations\\(\\2\\)\\)this\\.getAllVariationIds\\(\\2\\)\\.forEach\\(\\3=>\\{const \\1=\\2\\[\"ab\\-test\\-variations\"\\]\\.find\\(([\\w$]+)=>\\4\\.id===\\3\\);",
+   "replace": "${1})=>{if(${3}.has(${2}.id)){if(this.offerSteps.includes(${2}.type))if(this.hasABTestVariations(${2}))this.getAllVariationIds(${2}).forEach(${3}=>{const ${1}=${2}[\"ab-test-variations\"].find(${4}=>${4}.id===${3});"
+  },
+  {
+   "id": "editor-17",
+   "find": "([\\w$]+)\\.useMemo\\)\\(\\(\\)=>wcfCartflowsPro\\(\\)\\?([\\w$]+):\\2\\.filter\\(([\\w$]+)=>\"upsell\"!==\\3\\.type&&\"downsell\"!==\\3\\.type\\),",
+   "replace": "${1}.useMemo)(()=>${2},"
+  },
+  {
+   "id": "editor-18",
+   "find": "([\\w$]+)=function\\(\\)\\{return\\(0,([\\w$]+)\\.createElement\\)\\(\"div\",\\{className:\"relative overflow\\-hidden rounded\\-lg\"\\},\\(0,\\2\\.createElement\\)\\(\"div\",\\{className:\"blur\\-\\[3px\\] pointer\\-events\\-none select\\-none\",\"aria\\-hidden\":\"true\"\\},\\(0,\\2\\.createElement\\)\\(([\\w$]+),\\{revenue:([\\w$]+)\\(\\),totalVisitors:\"12,485\",loading:!1\\}\\),\\(0,\\2\\.createElement\\)\\(([\\w$]+),\\{allSteps:([\\w$]+)\\(\\)\\}\\)\\),\\(0,\\2\\.createElement\\)\\(\"div\",\\{className:\"absolute inset\\-0 z\\-10 bg\\-background\\-primary\\/40 pointer\\-events\\-none flex items\\-center justify\\-center px\\-4\"\\},\\(0,\\2\\.createElement\\)\\(([\\w$]+),\\{title:\\(0,([\\w$]+)\\.__\\)\\(\"Track Every Step's Performance\",\"cartflows\"\\),description:\\(0,\\8\\.__\\)\\(\"Know exactly which steps convert and which lose customers\\. Upgrade to CartFlows Pro for views, conversions, and revenue per step\\.\",\"cartflows\"\\),containerClass:\"pointer\\-events\\-auto\",innerContainerClass:\"border border\\-border\\-subtle shadow\\-lg p\\-8 rounded\\-lg max\\-w\\-md w\\-full text\\-center bg\\-background\\-primary\"\\}\\)\\)\\)\\},",
+   "replace": "${1}=function({onBack:fiBack,flowId:fiFlow,flowAnalytics:fiData,onAnalyticsChange:fiChange}){const fiYmd=fi_d=>{const fi_x=fi_d instanceof Date?fi_d:new Date(fi_d);return fi_x.getFullYear()+\"-\"+String(fi_x.getMonth()+1).padStart(2,\"0\")+\"-\"+String(fi_x.getDate()).padStart(2,\"0\")},[fiRange,fiSetRange]=(0,${2}.useState)({from:fiData?.date_from||fiYmd(new Date(Date.now()-5184e5)),to:fiData?.date_to||fiYmd(new Date)}),[fiLoading,fiSetLoading]=(0,${2}.useState)(!1),fiOnDate=function(fi_r){const fiFrom=fiYmd(fi_r.startDate),fiTo=fiYmd(fi_r.endDate);fiSetRange({from:fiFrom,to:fiTo}),fiSetLoading(!0);const fiBody=new window.FormData;fiBody.append(\"action\",\"cartflows_funnel_step_analytics\"),fiBody.append(\"security\",cartflows_admin.funnel_insights_nonce||\"\"),fiBody.append(\"flow_id\",fiFlow),fiBody.append(\"date_from\",fiFrom),fiBody.append(\"date_to\",fiTo),window.fetch(cartflows_admin.ajax_url,{method:\"POST\",credentials:\"same-origin\",body:fiBody}).then(fi_x=>fi_x.json()).then(fi_x=>{fi_x&&fi_x.success&&fiChange&&fiChange({data:fi_x.data})}).catch(()=>{}).finally(()=>fiSetLoading(!1))};return(0,${2}.createElement)(${2}.Fragment,null,(0,${2}.createElement)({{XF}},{onBack:fiBack,fromDate:fiRange.from,toDate:fiRange.to,onDateChange:fiOnDate,showDateFilter:!0}),(0,${2}.createElement)(${3},{revenue:fiData?.revenue,totalVisitors:fiData?.total_visits??0,loading:fiLoading}),(0,${2}.createElement)(${5},{allSteps:fiData?.all_steps||[]}))},"
+  },
+  {
+   "id": "editor-19",
+   "find": "([\\w$]+)=function\\(\\{onBack:([\\w$]+)\\}\\)\\{const\\[\\{flow_analytics:([\\w$]+),flow_id:([\\w$]+)\\},([\\w$]+)\\]=([\\w$]+)\\(\\),([\\w$]+)=\\(0,([\\w$]+)\\.applyFilters\\)\\(\"cartflows\\.flowEditor\\.stepsAnalytics\",null\\);return\\(0,([\\w$]+)\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-steps\\-analytics relative bg\\-background\\-primary p\\-6 shadow\\-sm border border\\-border\\-subtle border\\-solid rounded\\-lg\"\\},\\7\\?\\(0,\\9\\.createElement\\)\\(\\7,\\{onBack:\\2,flowId:\\4,flowAnalytics:\\3,onAnalyticsChange:\\2=>\\5\\(\\{type:\"SET_FLOW_ANALYTICS\",flow_analytics:\\2\\}\\)\\}\\):\\(0,\\9\\.createElement\\)\\(\\9\\.Fragment,null,\\(0,\\9\\.createElement\\)\\(([\\w$]+),\\{onBack:\\2,showDateFilter:!1\\}\\),\\(0,\\9\\.createElement\\)\\(([\\w$]+),null\\)\\)\\)\\},",
+   "replace": "${1}=function({onBack:${2}}){const[{flow_analytics:${3},flow_id:${4}},${5}]=${6}(),${7}=(0,${8}.applyFilters)(\"cartflows.flowEditor.stepsAnalytics\",null);return(0,${9}.createElement)(\"div\",{className:\"wcf-steps-analytics relative bg-background-primary p-6 shadow-sm border border-border-subtle border-solid rounded-lg\"},${7}?(0,${9}.createElement)(${7},{onBack:${2},flowId:${4},flowAnalytics:${3},onAnalyticsChange:${2}=>${5}({type:\"SET_FLOW_ANALYTICS\",flow_analytics:${2}})}):(0,${9}.createElement)(${11},{onBack:${2},flowId:${4},flowAnalytics:${3},onAnalyticsChange:${2}=>${5}({type:\"SET_FLOW_ANALYTICS\",flow_analytics:${2}})}))},"
+  },
+  {
+   "id": "editor-20",
+   "find": "\"cartflows\"\\),cartflows_admin\\.cf_pro_type_inactive\\)\\}\\)\\);if\\(\"upsell\"===([\\w$]+)\\|\\|\"downsell\"===\\1\\)\\{if\\(([\\w$]+)\\(\"hidden\"\\),!wcfCartflowsTypePlusPro\\(\\)\\)return wcfInactiveProPlus\\(\\)\\?\\(([\\w$]+)\\(\\(0,",
+   "replace": "\"cartflows\"),cartflows_admin.cf_pro_type_inactive)}));if(!1){if(${2}(\"hidden\"),!wcfCartflowsTypePlusPro())return wcfInactiveProPlus()?(${3}((0,"
+  },
+  {
+   "id": "editor-21",
+   "find": "license_status:([\\w$]+),stepName:([\\w$]+),setInputFieldVisibility:([\\w$]+),setErrorDesc:([\\w$]+),offerYesStepId:([\\w$]+)=\"\",offerNoStepId:([\\w$]+)=\"\"\\}\\)=>\\{if\\(\"\"===([\\w$]+)\\)return\\(0,([\\w$]+)\\.createElement\\)\\(\"button\",\\{className:\"wcf\\-button wcf\\-primary\\-button\",disabled:!0\\},\\(0,([\\w$]+)\\.__\\)\\(\"Create Step\",\"cartflows\"\\)\\);if\\(1<=\\(([\\w$]+)\\?\\10\\.filter\\(\\10=>\\7===\\10\\.type\\):\\[\\]\\)\\.length&&!wcfCartflowsPro\\(\\)\\)return \\3\\(\"hidden\"\\),\\4\\(\\(0,\\9\\.__\\)\\(\"Add multiple steps to your flows today with an upgraded CartFlows plan\\.\",\"cartflows\"\\)\\),\"not\\-installed\"===([\\w$]+)\\?\\(0,\\8\\.createElement\\)\\(([\\w$]+),\\{title:\\(0,\\9\\.__\\)\\(\"Get CartFlows Higher Plan\",\"cartflows\"\\)\\}\\):\\(\\4\\(\\(0,\\9\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\9\\.__\\)\\(\"Add multiple steps to your flows by activating %s\\.\",\"cartflows\"\\),cartflows_admin\\.cf_pro_type_inactive\\)\\),\\(0,\\8\\.createElement\\)\\(([\\w$]+),\\{description:\\(0,\\9\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\9\\.__\\)\\(\"Add multiple steps to your flows by activating %s\\.\",\"cartflows\"\\),cartflows_admin\\.cf_pro_type_inactive\\)\\}\\)\\);if\\(\"upsell\"===\\7\\|\\|\"downsell\"===\\7\\)\\{if\\(!wcfCartflowsTypePlusPro\\(\\)\\)return wcfInactiveProPlus\\(\\)\\?\\(\\3\\(\"hidden\"\\),\\4\\(\\(0,\\9\\.sprintf\\)\\(\\/\\* translators: %1\\$s, %2\\$s are variables \\*\\/ \\/\\* translators: %1\\$s, %2\\$s are variables \\*\\/\n\\(0,\\9\\.__\\)\\(\"Add %1\\$s step to your flows by activating %2\\$s\\.\",\"cartflows\"\\),\\7,cartflows_admin\\.cf_pro_type_inactive\\)\\),\\(0,\\8\\.createElement\\)\\(\\13,null\\)\\):\\(\\3\\(\"hidden\"\\),\\4\\(\\(0,\\9\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\9\\.__\\)\\(\"Add unlimited income boosting one\\-click %s to your flows when you upgrade to our CartFlows Higher plan today\\.\",\"cartflows\"\\),\\7\\)\\),\\(0,\\8\\.createElement\\)\\(\\12,\\{title:\\(0,\\9\\.__\\)\\(\"Get CartFlows Higher Plan\",\"cartflows\"\\)\\}\\)\\);if\\(wcfCartflowsTypePlusPro\\(\\)&&\"Activated\"!==\\1\\)return \\3\\(\"hidden\"\\),\\4\\(\\(0,\\9\\.__\\)\\(\"Activate license for adding more steps and other features\\.\",\"cartflows\"\\)\\),\\(0,\\8\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-name\\-your\\-flow__actions wcf\\-pro\\-\\-required\"\\},\\(0,\\8\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-flow\\-import__button\"\\},\\(0,\\8\\.createElement\\)\\(([\\w$]+),\\{title:\\(0,\\9\\.__\\)\\(\"Activate License\",\"cartflows\"\\)\\}\\)\\)\\)\\}return\"landing\"!==\\7&&\"active\"!==([\\w$]+)\\?\\(\\3\\(\"hidden\"\\),\\4\\(\\(0,",
+   "replace": "license_status:${1},stepName:${2},setInputFieldVisibility:${3},setErrorDesc:${4},offerYesStepId:${5}=\"\",offerNoStepId:${6}=\"\"})=>{if(\"\"===${7})return(0,${8}.createElement)(\"button\",{className:\"wcf-button wcf-primary-button\",disabled:!0},(0,${9}.__)(\"Create Step\",\"cartflows\"));if(1<=(${10}?${10}.filter(${10}=>${7}===${10}.type):[]).length&&!wcfCartflowsPro())return ${3}(\"hidden\"),${4}((0,${9}.__)(\"Add multiple steps to your flows today with an upgraded CartFlows plan.\",\"cartflows\")),\"not-installed\"===${11}?(0,${8}.createElement)(${12},{title:(0,${9}.__)(\"Get CartFlows Higher Plan\",\"cartflows\")}):(${4}((0,${9}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${9}.__)(\"Add multiple steps to your flows by activating %s.\",\"cartflows\"),cartflows_admin.cf_pro_type_inactive)),(0,${8}.createElement)(${13},{description:(0,${9}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${9}.__)(\"Add multiple steps to your flows by activating %s.\",\"cartflows\"),cartflows_admin.cf_pro_type_inactive)}));if(!1){if(!wcfCartflowsTypePlusPro())return wcfInactiveProPlus()?(${3}(\"hidden\"),${4}((0,${9}.sprintf)(/* translators: %1\\$s, %2\\$s are variables */ /* translators: %1\\$s, %2\\$s are variables */\n(0,${9}.__)(\"Add %1\\$s step to your flows by activating %2\\$s.\",\"cartflows\"),${7},cartflows_admin.cf_pro_type_inactive)),(0,${8}.createElement)(${13},null)):(${3}(\"hidden\"),${4}((0,${9}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${9}.__)(\"Add unlimited income boosting one-click %s to your flows when you upgrade to our CartFlows Higher plan today.\",\"cartflows\"),${7})),(0,${8}.createElement)(${12},{title:(0,${9}.__)(\"Get CartFlows Higher Plan\",\"cartflows\")}));if(wcfCartflowsTypePlusPro()&&\"Activated\"!==${1})return ${3}(\"hidden\"),${4}((0,${9}.__)(\"Activate license for adding more steps and other features.\",\"cartflows\")),(0,${8}.createElement)(\"div\",{className:\"wcf-name-your-flow__actions wcf-pro--required\"},(0,${8}.createElement)(\"div\",{className:\"wcf-flow-import__button\"},(0,${8}.createElement)(${14},{title:(0,${9}.__)(\"Activate License\",\"cartflows\")})))}return\"landing\"!==${7}&&\"active\"!==${15}?(${3}(\"hidden\"),${4}((0,"
+  },
+  {
+   "id": "editor-22",
+   "find": "\\(0,([\\w$]+)\\.createElement\\)\\(([\\w$]+),null\\)\\);if\\(\"upsell\"===([\\w$]+)\\|\\|\"downsell\"===\\3\\)\\{if\\(([\\w$]+)\\(\"hidden\"\\),!wcfCartflowsTypePlusPro\\(\\)\\)return wcfIna",
+   "replace": "(0,${1}.createElement)(${2},null));if(!1){if(${4}(\"hidden\"),!wcfCartflowsTypePlusPro())return wcfIna"
+  },
+  {
+   "id": "editor-23",
+   "find": "cf_pro_status:([\\w$]+),woocommerce_status:([\\w$]+),license_status:([\\w$]+),stepName:([\\w$]+),setInputFieldVisibility:([\\w$]+),setErrorDesc:([\\w$]+),offerYesStepId:([\\w$]+)=\"\",offerNoStepId:([\\w$]+)=\"\"\\}\\)=>\\{if\\(\"\"===([\\w$]+)\\)return\\(0,([\\w$]+)\\.createElement\\)\\(\"button\",\\{className:\"wcf\\-button wcf\\-primary\\-button\",disabled:!0\\},\\(0,([\\w$]+)\\.__\\)\\(\"Create Step\",\"cartflows\"\\)\\);if\\(1<=\\(([\\w$]+)\\?\\12\\.filter\\(\\12=>\\9===\\12\\.type\\):\\[\\]\\)\\.length&&!wcfCartflowsPro\\(\\)\\)return \\5\\(\"hidden\"\\),\\6\\(\\(0,\\11\\.__\\)\\(\"Add multiple steps to your flows today with an upgraded CartFlows plan\\.\",\"cartflows\"\\)\\),\"not\\-installed\"===\\1\\?\\(0,\\10\\.createElement\\)\\(([\\w$]+),\\{title:\\(0,\\11\\.__\\)\\(\"Get CartFlows Higher Plan\",\"cartflows\"\\)\\}\\):\\(\\6\\(\\(0,\\11\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\11\\.__\\)\\(\"Add multiple steps to your flows by activating %s\\.\",\"cartflows\"\\),cartflows_admin\\.cf_pro_type_inactive\\)\\),\\(0,\\10\\.createElement\\)\\(([\\w$]+),\\{description:\\(0,\\11\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\11\\.__\\)\\(\"Add multiple steps to your flows by activating %s\\.\",\"cartflows\"\\),cartflows_admin\\.cf_pro_type_inactive\\)\\}\\)\\);if\\(\"upsell\"===\\9\\|\\|\"downsell\"===\\9\\)\\{if\\(!wcfCartflowsTypePlusPro\\(\\)\\)return wcfInactiveProPlus\\(\\)\\?\\(\\5\\(\"hidden\"\\),\\6\\(\\(0,\\11\\.sprintf\\)\\(\\/\\* translators: %1\\$s, %2\\$s are variables \\*\\/ \\/\\* translators: %1\\$s, %2\\$s are variables \\*\\/\n\\(0,\\11\\.__\\)\\(\"Add %1\\$s step to your flows by activating %2\\$s\\.\",\"cartflows\"\\),\\9,cartflows_admin\\.cf_pro_type_inactive\\)\\),\\(0,\\10\\.createElement\\)\\(\\14,null\\)\\):\\(\\5\\(\"hidden\"\\),\\6\\(\\(0,\\11\\.sprintf\\)\\(\\/\\* translators: %s is replaced with plugin name \\*\\/ \\/\\* translators: %s is replaced with plugin name \\*\\/\n\\(0,\\11\\.__\\)\\(\"Add unlimited income boosting one\\-click %s to your flows when you upgrade to our CartFlows Higher plan today\\.\",\"cartflows\"\\),\\9\\)\\),\\(0,\\10\\.createElement\\)\\(\\13,\\{title:\\(0,\\11\\.__\\)\\(\"Get CartFlows Higher Plan\",\"cartflows\"\\)\\}\\)\\);if\\(wcfCartflowsTypePlusPro\\(\\)&&\"Activated\"!==\\3\\)return \\5\\(\"hidden\"\\),\\6\\(\\(0,\\11\\.__\\)\\(\"Activate license for adding more steps and other features\\.\",\"cartflows\"\\)\\),\\(0,\\10\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-name\\-your\\-flow__actions wcf\\-pro\\-\\-required\"\\},\\(0,\\10\\.createElement\\)\\(\"div\",\\{className:\"wcf\\-flow\\-import__button\"\\},\\(0,\\10\\.createElement\\)\\(([\\w$]+),\\{title:\\(0,\\11\\.__\\)\\(\"Activate License\",\"cartflows\"\\)\\}\\)\\)\\)\\}return\"landing\"!==\\9&&\"active\"!==\\2\\?\\(\\5\\(\"hidden\"\\),\"inactive\"===\\2\\?\\(\\6\\(\\(0,",
+   "replace": "cf_pro_status:${1},woocommerce_status:${2},license_status:${3},stepName:${4},setInputFieldVisibility:${5},setErrorDesc:${6},offerYesStepId:${7}=\"\",offerNoStepId:${8}=\"\"})=>{if(\"\"===${9})return(0,${10}.createElement)(\"button\",{className:\"wcf-button wcf-primary-button\",disabled:!0},(0,${11}.__)(\"Create Step\",\"cartflows\"));if(1<=(${12}?${12}.filter(${12}=>${9}===${12}.type):[]).length&&!wcfCartflowsPro())return ${5}(\"hidden\"),${6}((0,${11}.__)(\"Add multiple steps to your flows today with an upgraded CartFlows plan.\",\"cartflows\")),\"not-installed\"===${1}?(0,${10}.createElement)(${13},{title:(0,${11}.__)(\"Get CartFlows Higher Plan\",\"cartflows\")}):(${6}((0,${11}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${11}.__)(\"Add multiple steps to your flows by activating %s.\",\"cartflows\"),cartflows_admin.cf_pro_type_inactive)),(0,${10}.createElement)(${14},{description:(0,${11}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${11}.__)(\"Add multiple steps to your flows by activating %s.\",\"cartflows\"),cartflows_admin.cf_pro_type_inactive)}));if(!1){if(!wcfCartflowsTypePlusPro())return wcfInactiveProPlus()?(${5}(\"hidden\"),${6}((0,${11}.sprintf)(/* translators: %1\\$s, %2\\$s are variables */ /* translators: %1\\$s, %2\\$s are variables */\n(0,${11}.__)(\"Add %1\\$s step to your flows by activating %2\\$s.\",\"cartflows\"),${9},cartflows_admin.cf_pro_type_inactive)),(0,${10}.createElement)(${14},null)):(${5}(\"hidden\"),${6}((0,${11}.sprintf)(/* translators: %s is replaced with plugin name */ /* translators: %s is replaced with plugin name */\n(0,${11}.__)(\"Add unlimited income boosting one-click %s to your flows when you upgrade to our CartFlows Higher plan today.\",\"cartflows\"),${9})),(0,${10}.createElement)(${13},{title:(0,${11}.__)(\"Get CartFlows Higher Plan\",\"cartflows\")}));if(wcfCartflowsTypePlusPro()&&\"Activated\"!==${3})return ${5}(\"hidden\"),${6}((0,${11}.__)(\"Activate license for adding more steps and other features.\",\"cartflows\")),(0,${10}.createElement)(\"div\",{className:\"wcf-name-your-flow__actions wcf-pro--required\"},(0,${10}.createElement)(\"div\",{className:\"wcf-flow-import__button\"},(0,${10}.createElement)(${15},{title:(0,${11}.__)(\"Activate License\",\"cartflows\")})))}return\"landing\"!==${9}&&\"active\"!==${2}?(${5}(\"hidden\"),\"inactive\"===${2}?(${6}((0,"
+  },
+  {
+   "id": "editor-24",
+   "find": "\\(\"upsell\"===([\\w$]+)\\|\\|\"downsell\"===\\1\\)&&!wcfCartflowsPro\\(\\)\\)\\{if\\(([\\w$]+)\\(\"hidden\"\\),",
+   "replace": "!1){if(${2}(\"hidden\"),"
+  }
+ ]
+}

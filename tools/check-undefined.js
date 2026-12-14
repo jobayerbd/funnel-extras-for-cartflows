@@ -1,0 +1,10 @@
+const { Linter } = require('eslint'); const fs = require('fs');
+const linter = new Linter();
+const undef = (file) => { const src = fs.readFileSync(file, 'utf8');
+  const msgs = linter.verify(src, { languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: {} }, rules: { 'no-undef': 'error' } });
+  const fatal = msgs.filter(m => m.fatal); if (fatal.length) return ['FATAL ' + fatal[0].message];
+  return [...new Set(msgs.map(m => (m.message.match(/'(.+?)'/) || [])[1]))]; };
+const [stock, patched] = process.argv.slice(2);
+const a = new Set(undef(stock)), b = undef(patched);
+const extra = b.filter(x => !a.has(x));
+console.log(patched.split('/').slice(-2).join('/'), 'new undefined names:', extra.length ? extra.join(', ') : 'none');
