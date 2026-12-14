@@ -38,22 +38,6 @@ memory (see [How it works](#how-it-works)).
 4. Open **CartFlows → Funnels** once. The add-on builds its patched admin screens on that first visit.
 5. Check **Tools → Funnel Extras**. Every row should show all patches applied and nothing skipped.
 
-## Moving from a customized ("modded") CartFlows build
-
-If your site runs a CartFlows copy that was edited to include these features (for example a plugin named
-*"CartFlows (Customized by …)"*), switch to official CartFlows + this add-on. **Funnels, steps, settings,
-order bumps, offers, product options and orders are stored in the database, so nothing is lost.**
-
-1. Take a backup (files and database).
-2. Install and activate this add-on first. While the customized build is active, the add-on stays off and
-   shows a notice. That is expected.
-3. *Plugins* → deactivate the customized CartFlows, then **Delete** it. Deleting a plugin removes its files only;
-   CartFlows keeps its data unless *"Delete plugin data on plugin deletion"* is on in CartFlows → Settings,
-   so check that this option is **off** before deleting.
-4. *Plugins → Add New* → search **CartFlows** → install and activate the official plugin.
-5. Visit **CartFlows → Funnels**, then **Tools → Funnel Extras** to confirm the patches applied.
-6. Clear your page cache (LiteSpeed, WP Rocket, Cloudflare and so on), open a checkout page and place a test order.
-
 ## Updating
 
 - **CartFlows** updates normally from *Dashboard → Updates*, or automatically. After an update the add-on
@@ -165,9 +149,6 @@ and a reference bundle that has the wanted UI. `tools/hunks.js` produces that di
 - **Install:** WooCommerce + official CartFlows install korun → ei repo er ZIP (*Code → Download ZIP*) upload
   kore activate korun → ekbar *CartFlows → Funnels* khulun → *Tools → Funnel Extras* e dekhun shob patch
   "applied" ache kina.
-- **Customized CartFlows theke shift:** backup nin → add-on install korun → customized CartFlows deactivate
-  kore delete korun (CartFlows → Settings e *Delete plugin data on plugin deletion* off ache kina age dekhe nin) → official CartFlows
-  install korun. Funnel, order bump, offer, setting shob database e thake, kichu harabe na.
 - **CartFlows update er por:** kono patch na mille sheta skip hoy, site bhange na. wp-admin e holud notice ashbe,
   *Tools → Funnel Extras* e kon patch skip hoyeche dekha jabe. Tokhon add-on update korun, ba CartFlows ager
   version e rollback korun.
